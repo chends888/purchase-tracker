@@ -98,7 +98,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
 | `STRIPE_WEBHOOK_SECRET` | yes | Verify webhook signatures |
 | `SUPABASE_SERVICE_ROLE_KEY` | yes (for webhook) | Set `profiles.plan = pro` server-side |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | no | Not used by redirect Checkout |
-| `NEXT_PUBLIC_APP_URL` | prod recommended | Canonical origin for Checkout success/cancel (see Production) |
+| `NEXT_PUBLIC_APP_URL` or `APP_URL` | prod recommended | Canonical origin for Checkout success/cancel (see Production). Prefer `NEXT_PUBLIC_APP_URL`; use server-only `APP_URL` if the host blocks saving `NEXT_PUBLIC_*` |
 
 ## Scripts
 
@@ -145,7 +145,7 @@ Set these for **Production** (and **Preview** while testing). Values never go in
 | `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (`sk_test_...` first; later `sk_live_...`) |
 | `STRIPE_PRICE_ID` | One-time $5 Price id (`price_...`; create a **live** Price when going live) |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret for the **Dashboard** webhook endpoint (`whsec_...`) — not the Stripe CLI secret |
-| `NEXT_PUBLIC_APP_URL` | `https://<your-domain>` (no trailing slash). Required for a custom domain; strongly recommended on production so Checkout returns to the canonical host |
+| `NEXT_PUBLIC_APP_URL` or `APP_URL` | `https://<your-domain>` (no trailing slash). Required for a custom domain; strongly recommended on production so Checkout returns to the canonical host. `getAppUrl()` reads `NEXT_PUBLIC_APP_URL` first, then server-only `APP_URL` (use the latter if Vercel refuses to save `NEXT_PUBLIC_APP_URL`) |
 
 Optional: `FREE_ITEM_LIMIT` (default `10`). `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is unused for redirect Checkout.
 
@@ -180,7 +180,7 @@ Local CLI `stripe listen` secrets are **not** valid for the Dashboard endpoint �
    - Create a **live** one-time $5 Product/Price → new `STRIPE_PRICE_ID`
    - Set `STRIPE_SECRET_KEY` to `sk_live_...`
    - Add a **Live mode** webhook to the same path → new live `STRIPE_WEBHOOK_SECRET`
-   - Keep Supabase keys as-is; set `NEXT_PUBLIC_APP_URL` to the final domain
+   - Keep Supabase keys as-is; set `NEXT_PUBLIC_APP_URL` or `APP_URL` to the final domain
 3. Redeploy Production. Do not mix test Price IDs with live secret keys.
 
 ## Schema overview

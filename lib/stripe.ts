@@ -19,8 +19,10 @@ export function getStripe(): Stripe {
 
 /** Public app origin for Checkout success/cancel URLs. */
 export function getAppUrl(): string {
-  if (process.env.NEXT_PUBLIC_APP_URL) {
-    return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, '')
+  const configured =
+    process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL
+  if (configured) {
+    return configured.replace(/\/$/, '')
   }
   // Stable production hostname (custom domain or project .vercel.app), not a per-deploy URL.
   if (
