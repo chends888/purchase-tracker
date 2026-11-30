@@ -1,10 +1,27 @@
 'use server'
 
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { isSupabaseConfigured } from '@/lib/items'
+import { getAppUrl } from '@/lib/stripe'
 
 export type AuthResult = { error: string | null }
+
+async function oauthRedirectOrigin(): Promise<string> {
+  const headerStore = await headers()
+  const origin = headerStore.get('origin')
+  if (origin) return origin.replace(/\/$/, '')
+  const referer = headerStore.get('referer')
+  if (referer) {
+    try {
+      return new URL(referer).origin
+    } catch {
+      // fall through
+    }
+  }
+  return getAppUrl()
+}
 
 export async function signUp(
   _prev: AuthResult,
@@ -63,6 +80,38 @@ export async function signIn(
   }
 
   redirect('/tracker')
+}
+
+/** Start Google OAuth (Supabase Auth). Redirects to Google, then `/auth/callback`. */
+export async function signInWithGoogle(
+  _prev?: AuthResult,
+  _formData?: FormData,
+): Promise<AuthResult> {
+  if (!isSupabaseConfigured()) {
+    return {
+      error:
+        'Supabase is not configured. Copy .env.example to .env.local and add your project keys.',
+    }
+  }
+
+  const origin = await oauthRedirectOrigin()
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${origin}/auth/callback?next=/tracker`,
+    },
+  })
+
+  if (error) {
+    return { error: error.message }
+  }
+
+  if (!data.url) {
+    return { error: 'Could not start Google sign-in. Try again.' }
+  }
+
+  redirect(data.url)
 }
 
 export async function signOut() {

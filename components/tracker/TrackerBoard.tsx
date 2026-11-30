@@ -40,8 +40,41 @@ export function TrackerBoard({
   const [search, setSearch] = useState('')
   const [error, setError] = useState<string | null>(loadError ?? null)
   const [saving, setSaving] = useState(false)
+  const [exporting, setExporting] = useState(false)
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [, startTransition] = useTransition()
+
+  const exportItems = async () => {
+    if (items.length === 0 || exporting) return
+    setExporting(true)
+    setError(null)
+    try {
+      const res = await fetch('/api/export/items')
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as {
+          error?: string
+        } | null
+        setError(body?.error ?? 'Export failed. Try again.')
+        return
+      }
+      const blob = await res.blob()
+      const disposition = res.headers.get('Content-Disposition')
+      const match = disposition?.match(/filename="([^"]+)"/)
+      const filename = match?.[1] ?? 'purchase-tracker-items.xlsx'
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = filename
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+    } catch {
+      setError('Export failed. Check your connection and try again.')
+    } finally {
+      setExporting(false)
+    }
+  }
 
   const allCategories = [
     ...new Set([
@@ -191,6 +224,31 @@ export function TrackerBoard({
                 Log out
               </button>
             </form>
+            <button
+              type="button"
+              onClick={exportItems}
+              disabled={items.length === 0 || exporting}
+              title={
+                items.length === 0
+                  ? 'Add an item before exporting'
+                  : 'Download all items as Excel (.xlsx)'
+              }
+              style={{
+                background: 'transparent',
+                border: '1.5px solid #3A3020',
+                borderRadius: 12,
+                padding: '10px 16px',
+                color: items.length === 0 || exporting ? '#666' : '#DDD',
+                fontFamily: "'DM Mono', monospace",
+                fontWeight: 600,
+                fontSize: 12,
+                cursor:
+                  items.length === 0 || exporting ? 'not-allowed' : 'pointer',
+                opacity: items.length === 0 ? 0.55 : 1,
+              }}
+            >
+              {exporting ? 'Exporting…' : 'Export Excel'}
+            </button>
             <button
               type="button"
               onClick={() => {

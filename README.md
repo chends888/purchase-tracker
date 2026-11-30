@@ -5,12 +5,14 @@ Multi-user purchase tracker (Want / Ordered / Delivered) built with **Next.js Ap
 - Phase 0: accounts, cloud-synced items, RLS
 - Phase 1: free plan capped at **10** items (server + UI)
 - Phase 2: Stripe **one-time $5** → lifetime Pro (`profiles.plan = pro`)
+- Google sign-in (Supabase Auth OAuth) alongside email/password
+- Export items to Excel (`.xlsx`) from the tracker header
 
 ## Stack
 
 - Next.js 15 (App Router) + React 19 + TypeScript
-- Supabase Auth (email/password) + Postgres with Row Level Security
-- Server Actions for item CRUD
+- Supabase Auth (email/password + Google OAuth) + Postgres with Row Level Security
+- Server Actions for item CRUD; `/api/export/items` for Excel download (`exceljs`)
 - Stripe Checkout (`mode=payment`) + webhook for Pro unlock
 
 ## Setup (local)
@@ -39,6 +41,48 @@ In **Authentication → Providers → Email**:
 - For local testing you can turn **off** “Confirm email” so sign-up goes straight to the app. If confirmations stay on, users must click the email link (callback: `/auth/callback`).
 
 Add `http://localhost:3000/auth/callback` under **Authentication → URL Configuration → Redirect URLs**.
+
+### 3b. Google sign-in (Lucas checklist)
+
+The app already has **Continue with Google** on `/login` and `/signup`, and exchanges the OAuth code at `/auth/callback`. You must wire Google Cloud + Supabase once — no extra env vars in Next beyond the existing Supabase keys.
+
+#### A. Google Cloud OAuth client
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) → create or select a project.
+2. **APIs & Services → OAuth consent screen** → configure (External is fine for personal use). Add yourself as a test user while the app is in Testing.
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID**.
+4. Application type: **Web application**.
+5. **Authorized JavaScript origins** (no path):
+   - `http://localhost:3000`
+   - `https://purchase-tracker-kappa-lovat.vercel.app`
+6. **Authorized redirect URIs** (exact — this is Supabase’s callback, not the Next app):
+   - `https://<YOUR_SUPABASE_PROJECT_REF>.supabase.co/auth/v1/callback`
+   - Find `<YOUR_SUPABASE_PROJECT_REF>` in Supabase → **Project Settings → API → Project URL**.
+7. Create → copy **Client ID** and **Client Secret**.
+
+#### B. Supabase Auth → Google provider
+
+1. Supabase Dashboard → **Authentication → Providers → Google** → Enable.
+2. Paste **Client ID** and **Client Secret** from Google Cloud → Save.
+
+#### C. Supabase Site URL + Redirect URLs
+
+**Authentication → URL Configuration**:
+
+| Setting | Value |
+|---------|--------|
+| **Site URL** (production) | `https://purchase-tracker-kappa-lovat.vercel.app` |
+| **Redirect URLs** | `http://localhost:3000/auth/callback` |
+| | `https://purchase-tracker-kappa-lovat.vercel.app/auth/callback` |
+
+Optional: add `http://localhost:3000/**` / production `…/**` catch-alls if you use other auth redirects. Email/password auth is unchanged.
+
+#### D. Smoke test
+
+1. Local: `npm run dev` → `/login` → **Continue with Google** → land on `/tracker`.
+2. Production: same on `https://purchase-tracker-kappa-lovat.vercel.app/login`.
+3. If Google shows `redirect_uri_mismatch`, the Supabase `/auth/v1/callback` URI is missing or mistyped in Google Cloud (step A6).
+4. If you bounce back to `/login` with no session, check Supabase Redirect URLs include `{origin}/auth/callback` for that host.
 
 ### 4. Env vars
 
@@ -155,13 +199,21 @@ After changing env vars, **redeploy** so the runtime picks them up.
 
 In **Authentication → URL Configuration**:
 
-1. **Site URL**: `https://<your-domain>` (production).
+1. **Site URL**: `https://purchase-tracker-kappa-lovat.vercel.app` (or your custom domain).
 2. **Redirect URLs** — add both:
-   - `https://<your-domain>/auth/callback`
-   - `https://<your-domain>/**` (optional catch-all) or each preview URL you use for auth testing
+   - `https://purchase-tracker-kappa-lovat.vercel.app/auth/callback`
+   - `https://purchase-tracker-kappa-lovat.vercel.app/**` (optional catch-all) or each preview URL you use for auth testing
 3. Keep `http://localhost:3000/auth/callback` for local.
 
-Email confirm / magic links must land on `/auth/callback`.
+Email confirm, magic links, and **Google OAuth** all return to `/auth/callback`. Google provider setup is in **§3b** above (Google Cloud client + Supabase Client ID/Secret).
+
+## Export items to Excel
+
+Signed-in users can download their items as `.xlsx` from the tracker header (**Export Excel**).
+
+- Endpoint: `GET /api/export/items` (session cookie + RLS; server-built with `exceljs`).
+- Columns: Name, Store, Price, Status, Category, Notes, URL, Shipped To, Shipping Cost, Handling Fee, Created At, Updated At.
+- Empty list: button is disabled (“Add an item before exporting”); the API returns `400` if called with no rows.
 
 ### D. Stripe webhook (production / preview host)
 
