@@ -1,9 +1,33 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  process.env.APP_URL ||
+  'https://purchase-tracker-kappa-lovat.vercel.app'
+
 export const metadata: Metadata = {
-  title: 'Purchase tracker',
-  description: 'Track purchases across Want, Ordered, and Delivered.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Purchase tracker — what you bought and what you want',
+    template: '%s · Purchase tracker',
+  },
+  description:
+    'Personal purchase control for individuals and couples. Track what you bought and what you want, with receipt and product photos — not another spreadsheet.',
+  openGraph: {
+    type: 'website',
+    url: siteUrl,
+    siteName: 'Purchase tracker',
+    title: 'Purchase tracker — what you bought and what you want',
+    description:
+      'Keep buys and wishlists in one place, anchored by receipt and product photos. Built for individuals and couples.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Purchase tracker — what you bought and what you want',
+    description:
+      'Personal purchase control with photos: what you bought, what you want — without the spreadsheet.',
+  },
 }
 
 export default function RootLayout({

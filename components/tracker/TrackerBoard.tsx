@@ -631,7 +631,9 @@ export function TrackerBoard({
               fontSize: 20,
             }}
           >
-            No items found.
+            {activeFilters > 0 || search
+              ? 'No matching items.'
+              : 'Nothing bought or wanted yet.'}
             <br />
             <span
               style={{
@@ -644,7 +646,7 @@ export function TrackerBoard({
             >
               {activeFilters > 0 || search
                 ? 'Try clearing your filters.'
-                : 'Hit "+ Add Item" to start.'}
+                : 'Hit “+ Add Item” to log a buy or something you want.'}
             </span>
           </div>
         ) : (

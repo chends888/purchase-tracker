@@ -265,7 +265,7 @@ export function ItemCard({
               <input
                 value={draft.name}
                 onChange={(e) => set('name', e.target.value)}
-                placeholder="Item name"
+                placeholder="Bought or want…"
                 style={IS()}
                 onFocus={(e) => fi(e.target)}
                 onBlur={(e) => fo(e.target)}
@@ -322,7 +322,7 @@ export function ItemCard({
               <input
                 value={draft.notes}
                 onChange={(e) => set('notes', e.target.value)}
-                placeholder="Notes…"
+                placeholder="Size, color, why you bought it…"
                 style={IS()}
                 onFocus={(e) => fi(e.target)}
                 onBlur={(e) => fo(e.target)}

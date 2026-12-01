@@ -114,9 +114,9 @@ export function AddModal({
 
         {(
           [
-            ['Item Name *', 'name', 'text', 'e.g. Standing desk lamp'],
+            ['Item Name *', 'name', 'text', 'e.g. Trail shoes you want'],
             ['Product URL', 'url', 'url', 'https://...'],
-            ['Notes', 'notes', 'text', 'Size, color, any notes...'],
+            ['Notes', 'notes', 'text', 'Size, color, why you bought it…'],
           ] as const
         ).map(([l, k, t, p]) => (
           <div key={k} style={{ marginBottom: 16 }}>
