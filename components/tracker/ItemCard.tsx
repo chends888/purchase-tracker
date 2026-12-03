@@ -127,7 +127,7 @@ export function ItemCard({
                 fontSize: 11,
                 padding: '4px 10px',
                 cursor: 'pointer',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
               }}
             >
               📷 Change
@@ -154,7 +154,7 @@ export function ItemCard({
                 style={{
                   fontSize: 12,
                   color: '#CCC',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                 }}
               >
                 fetching image…
@@ -170,7 +170,7 @@ export function ItemCard({
                   right: 10,
                   fontSize: 10,
                   color: '#CCC',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                 }}
               >
                 click to upload
@@ -296,7 +296,7 @@ export function ItemCard({
                       transform: 'translateY(-50%)',
                       fontSize: 10,
                       color: '#CCC',
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                     }}
                   >
                     …
@@ -308,7 +308,7 @@ export function ItemCard({
                   style={{
                     fontSize: 10,
                     color: '#BBB',
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', monospace",
                     marginTop: 3,
                   }}
                 >
@@ -402,7 +402,7 @@ export function ItemCard({
                   style={{
                     marginTop: 8,
                     textAlign: 'right',
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', monospace",
                     fontSize: 13,
                     fontWeight: 700,
                     color: '#B07800',
@@ -442,7 +442,7 @@ export function ItemCard({
                           ? '2px solid #F5A623'
                           : '1.5px solid #EDE9E0',
                       background: draft.status === s ? '#FFF8EC' : '#FAFAF8',
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                       fontSize: 10,
                       color: draft.status === s ? '#B07800' : '#888',
                       cursor: 'pointer',
@@ -464,7 +464,7 @@ export function ItemCard({
                 borderRadius: 10,
                 border: '1.5px solid #FBDADA',
                 background: '#FFF5F5',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 11,
                 color: '#E05050',
                 cursor: 'pointer',
@@ -482,7 +482,7 @@ export function ItemCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  fontFamily: "'Fraunces', serif",
+                  fontFamily: "'Outfit', sans-serif",
                   fontWeight: 700,
                   fontSize: 14,
                   color: '#1A1208',
@@ -505,7 +505,7 @@ export function ItemCard({
             ) : (
               <div
                 style={{
-                  fontFamily: "'Fraunces', serif",
+                  fontFamily: "'Outfit', sans-serif",
                   fontWeight: 700,
                   fontSize: 14,
                   color: '#1A1208',
@@ -529,7 +529,7 @@ export function ItemCard({
             >
               <span
                 style={{
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontWeight: 700,
                   fontSize: 12,
                   color: '#B07800',
@@ -545,7 +545,7 @@ export function ItemCard({
                     borderRadius: 6,
                     padding: '1px 7px',
                     fontSize: 10,
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', monospace",
                     fontWeight: 600,
                     whiteSpace: 'nowrap',
                   }}
@@ -578,7 +578,7 @@ export function ItemCard({
                         ? `1.5px solid ${c.dot}`
                         : '1.5px solid #EDE9E0',
                       background: active ? c.bg : 'transparent',
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                       fontSize: 9,
                       fontWeight: active ? 700 : 400,
                       color: active ? c.text : '#CCC',
@@ -606,7 +606,7 @@ export function ItemCard({
                   fontSize: 10,
                   padding: '2px 8px',
                   borderRadius: 6,
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontWeight: 600,
                   flexShrink: 0,
                 }}

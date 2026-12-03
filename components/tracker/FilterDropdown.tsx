@@ -24,7 +24,7 @@ export function FilterDropdown({
         borderRadius: 10,
         padding: '8px 12px',
         fontSize: 12,
-        fontFamily: "'DM Mono', monospace",
+        fontFamily: "'IBM Plex Mono', monospace",
         background: value !== allLabel ? '#FFF8EC' : '#fff',
         color: value !== allLabel ? '#B07800' : '#666',
         outline: 'none',

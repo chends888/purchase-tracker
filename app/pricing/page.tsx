@@ -46,14 +46,14 @@ export default async function PricingPage({
       style={{
         minHeight: '100vh',
         background: '#FAF8F4',
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: "'Manrope', sans-serif",
         padding: '48px 24px',
       }}
     >
       <div style={{ maxWidth: 520, margin: '0 auto' }}>
         <div
           style={{
-            fontFamily: "'Fraunces', serif",
+            fontFamily: "'Outfit', sans-serif",
             fontSize: 32,
             fontWeight: 900,
             color: '#1A1208',
@@ -112,7 +112,7 @@ export default async function PricingPage({
           >
             <div
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 12,
                 color: '#888',
                 textTransform: 'uppercase',
@@ -124,7 +124,7 @@ export default async function PricingPage({
             </div>
             <div
               style={{
-                fontFamily: "'Fraunces', serif",
+                fontFamily: "'Outfit', sans-serif",
                 fontSize: 28,
                 fontWeight: 800,
                 color: '#1A1208',
@@ -148,7 +148,7 @@ export default async function PricingPage({
           >
             <div
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 12,
                 color: '#B07800',
                 textTransform: 'uppercase',
@@ -160,7 +160,7 @@ export default async function PricingPage({
             </div>
             <div
               style={{
-                fontFamily: "'Fraunces', serif",
+                fontFamily: "'Outfit', sans-serif",
                 fontSize: 28,
                 fontWeight: 800,
                 color: '#1A1208',
@@ -182,7 +182,7 @@ export default async function PricingPage({
                   borderRadius: 10,
                   background: '#DCFFF0',
                   border: '1.5px solid #A8E6C3',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: 13,
                   fontWeight: 700,
                   color: '#007A40',
@@ -203,7 +203,7 @@ export default async function PricingPage({
                   borderRadius: 10,
                   background: '#1A1208',
                   color: '#FFF8EC',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: 13,
                   fontWeight: 700,
                   textAlign: 'center',
@@ -221,7 +221,7 @@ export default async function PricingPage({
           style={{
             display: 'inline-block',
             marginTop: 28,
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 13,
             fontWeight: 700,
             color: '#B07800',

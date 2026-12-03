@@ -59,7 +59,7 @@ export function AddModal({
     borderRadius: 10,
     padding: '10px 14px',
     fontSize: 14,
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'Manrope', sans-serif",
     color: '#1A1208',
     outline: 'none',
     boxSizing: 'border-box',
@@ -67,7 +67,7 @@ export function AddModal({
   }
   const ML: CSSProperties = {
     display: 'block',
-    fontFamily: "'DM Mono', monospace",
+    fontFamily: "'IBM Plex Mono', monospace",
     fontSize: 11,
     color: '#888',
     letterSpacing: 0.5,
@@ -102,7 +102,7 @@ export function AddModal({
       >
         <div
           style={{
-            fontFamily: "'Fraunces', serif",
+            fontFamily: "'Outfit', sans-serif",
             fontSize: 22,
             fontWeight: 800,
             color: '#1A1208',
@@ -208,7 +208,7 @@ export function AddModal({
               borderRadius: 10,
               border: '1.5px solid #EDE9E0',
               background: '#FAFAF8',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 12,
               color: '#888',
               cursor: 'pointer',
@@ -234,7 +234,7 @@ export function AddModal({
                   border:
                     form.status === s ? '2px solid #F5A623' : '1.5px solid #EDE9E0',
                   background: form.status === s ? '#FFF8EC' : '#FAFAF8',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: 11,
                   color: form.status === s ? '#B07800' : '#888',
                   cursor: 'pointer',
@@ -257,7 +257,7 @@ export function AddModal({
         >
           <div
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 11,
               color: '#AAA',
               letterSpacing: 0.5,
@@ -302,7 +302,7 @@ export function AddModal({
               style={{
                 marginTop: 10,
                 textAlign: 'right',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 15,
                 fontWeight: 700,
                 color: '#B07800',
@@ -344,7 +344,7 @@ export function AddModal({
                   border:
                     imageMode === m ? '2px solid #F5A623' : '1.5px solid #EDE9E0',
                   background: imageMode === m ? '#FFF8EC' : '#FAFAF8',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: 11,
                   color: imageMode === m ? '#B07800' : '#888',
                   cursor: 'pointer',
@@ -393,7 +393,7 @@ export function AddModal({
                   style={{
                     fontSize: 12,
                     color: '#AAA',
-                    fontFamily: "'DM Sans', sans-serif",
+                    fontFamily: "'Manrope', sans-serif",
                   }}
                 >
                   Click to upload image
@@ -414,7 +414,7 @@ export function AddModal({
               borderRadius: 12,
               border: '1.5px solid #EDE9E0',
               background: '#FAFAF8',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 13,
               color: '#888',
               cursor: 'pointer',
@@ -432,7 +432,7 @@ export function AddModal({
               borderRadius: 12,
               border: 'none',
               background: 'linear-gradient(135deg, #F5A623 0%, #E8851A 100%)',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 13,
               color: '#fff',
               cursor: saving ? 'wait' : 'pointer',

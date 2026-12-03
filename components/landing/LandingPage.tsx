@@ -18,7 +18,7 @@ const features = [
 export function LandingPage() {
   return (
     <div className="landing">
-      <section className="landing-hero" aria-label="Purchase tracker">
+      <section className="landing-hero" aria-label="Itemize">
         <div className="landing-hero-visual" aria-hidden="true">
           <div className="landing-visual-plane">
             <div className="landing-shot">
@@ -29,7 +29,7 @@ export function LandingPage() {
         </div>
 
         <header className="landing-top">
-          <span className="landing-brand-mark">Purchase tracker</span>
+          <span className="landing-brand-mark">Itemize</span>
           <nav className="landing-nav" aria-label="Account">
             <Link href="/login" className="landing-nav-link">
               Log in
@@ -41,7 +41,7 @@ export function LandingPage() {
         </header>
 
         <div className="landing-hero-copy">
-          <p className="landing-brand">Purchase tracker</p>
+          <p className="landing-brand">Itemize</p>
           <h1 className="landing-headline">
             What you bought. What you want. With the photos that prove it.
           </h1>
@@ -95,7 +95,7 @@ export function LandingPage() {
       </section>
 
       <footer className="landing-footer">
-        <span>Purchase tracker</span>
+        <span>Itemize</span>
         <div className="landing-footer-links">
           <Link href="/login">Log in</Link>
           <Link href="/signup">Sign up</Link>

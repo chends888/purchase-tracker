@@ -75,7 +75,7 @@ export async function GET() {
   }
 
   const workbook = new ExcelJS.Workbook()
-  workbook.creator = 'Purchase tracker'
+  workbook.creator = 'Itemize'
   workbook.created = new Date()
 
   const sheet = workbook.addWorksheet('Items')
@@ -104,7 +104,7 @@ export async function GET() {
 
   const buffer = await workbook.xlsx.writeBuffer()
   const stamp = new Date().toISOString().slice(0, 10)
-  const filename = `purchase-tracker-items-${stamp}.xlsx`
+  const filename = `itemize-items-${stamp}.xlsx`
 
   return new NextResponse(Buffer.from(buffer), {
     status: 200,

@@ -6,7 +6,7 @@ export const IS = (extra: CSSProperties = {}): CSSProperties => ({
   borderRadius: 8,
   padding: '7px 10px',
   fontSize: 13,
-  fontFamily: "'DM Sans', sans-serif",
+  fontFamily: "'Manrope', sans-serif",
   color: '#1A1208',
   outline: 'none',
   boxSizing: 'border-box',
@@ -17,7 +17,7 @@ export const IS = (extra: CSSProperties = {}): CSSProperties => ({
 
 export const LS: CSSProperties = {
   display: 'block',
-  fontFamily: "'DM Mono', monospace",
+  fontFamily: "'IBM Plex Mono', monospace",
   fontSize: 10,
   color: '#AAA',
   letterSpacing: 0.5,

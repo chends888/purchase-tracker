@@ -12,7 +12,7 @@ const fieldStyle: CSSProperties = {
   borderRadius: 10,
   padding: '12px 14px',
   fontSize: 14,
-  fontFamily: "'DM Sans', sans-serif",
+  fontFamily: "'Manrope', sans-serif",
   color: '#1A1208',
   outline: 'none',
   boxSizing: 'border-box',
@@ -21,7 +21,7 @@ const fieldStyle: CSSProperties = {
 
 const labelStyle: CSSProperties = {
   display: 'block',
-  fontFamily: "'DM Mono', monospace",
+  fontFamily: "'IBM Plex Mono', monospace",
   fontSize: 11,
   color: '#888',
   letterSpacing: 0.5,
@@ -75,7 +75,7 @@ export function AuthForm({
       style={{
         minHeight: '100vh',
         background: '#FAF8F4',
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: "'Manrope', sans-serif",
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -95,7 +95,7 @@ export function AuthForm({
       >
         <div
           style={{
-            fontFamily: "'Fraunces', serif",
+            fontFamily: "'Outfit', sans-serif",
             fontSize: 28,
             fontWeight: 900,
             color: '#F5A623',
@@ -103,11 +103,11 @@ export function AuthForm({
             marginBottom: 4,
           }}
         >
-          🛍 Purchase tracker
+          Itemize
         </div>
         <div
           style={{
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 12,
             color: '#999',
             marginBottom: 28,
@@ -124,22 +124,22 @@ export function AuthForm({
               borderRadius: 12,
               padding: '12px 14px',
               marginBottom: 20,
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               fontSize: 13,
               color: '#A04040',
               lineHeight: 1.45,
             }}
           >
             Supabase env vars are missing. Copy{' '}
-            <code style={{ fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
+            <code style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12 }}>
               .env.example
             </code>{' '}
             to{' '}
-            <code style={{ fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
+            <code style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12 }}>
               .env.local
             </code>{' '}
             and add your project URL + anon key, then restart{' '}
-            <code style={{ fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
+            <code style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12 }}>
               npm run dev
             </code>
             .
@@ -156,7 +156,7 @@ export function AuthForm({
               borderRadius: 12,
               border: '1.5px solid #E5E0D8',
               background: '#fff',
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               fontSize: 14,
               color: '#1A1208',
               cursor: !configured || busy ? 'not-allowed' : 'pointer',
@@ -184,7 +184,7 @@ export function AuthForm({
           <div style={{ flex: 1, height: 1, background: '#EDE9E0' }} />
           <span
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 11,
               color: '#AAA',
               textTransform: 'uppercase',
@@ -255,7 +255,7 @@ export function AuthForm({
                 !configured || busy
                   ? '#E8DFD0'
                   : 'linear-gradient(135deg, #F5A623 0%, #E8851A 100%)',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 13,
               color: '#fff',
               cursor: !configured || busy ? 'not-allowed' : 'pointer',
@@ -282,7 +282,7 @@ export function AuthForm({
             textAlign: 'center',
             fontSize: 13,
             color: '#888',
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: "'Manrope', sans-serif",
           }}
         >
           {isLogin ? (

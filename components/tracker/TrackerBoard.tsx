@@ -60,7 +60,7 @@ export function TrackerBoard({
       const blob = await res.blob()
       const disposition = res.headers.get('Content-Disposition')
       const match = disposition?.match(/filename="([^"]+)"/)
-      const filename = match?.[1] ?? 'purchase-tracker-items.xlsx'
+      const filename = match?.[1] ?? 'itemize-items.xlsx'
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
@@ -159,7 +159,7 @@ export function TrackerBoard({
       style={{
         minHeight: '100vh',
         background: '#FAF8F4',
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: "'Manrope', sans-serif",
       }}
     >
       <div
@@ -185,24 +185,24 @@ export function TrackerBoard({
           <div>
             <div
               style={{
-                fontFamily: "'Fraunces', serif",
+                fontFamily: "'Outfit', sans-serif",
                 fontSize: 26,
                 fontWeight: 900,
                 color: '#F5A623',
                 letterSpacing: -0.5,
               }}
             >
-              🛍 Purchase tracker
+              Itemize
             </div>
             <div
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 11,
                 color: '#555',
                 marginTop: 2,
               }}
             >
-              {userEmail ?? 'your purchase tracker'}
+              {userEmail ?? 'your Itemize list'}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -215,7 +215,7 @@ export function TrackerBoard({
                   borderRadius: 12,
                   padding: '10px 16px',
                   color: '#AAA',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontWeight: 600,
                   fontSize: 12,
                   cursor: 'pointer',
@@ -239,7 +239,7 @@ export function TrackerBoard({
                 borderRadius: 12,
                 padding: '10px 16px',
                 color: items.length === 0 || exporting ? '#666' : '#DDD',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontWeight: 600,
                 fontSize: 12,
                 cursor:
@@ -269,7 +269,7 @@ export function TrackerBoard({
                 borderRadius: 12,
                 padding: '11px 22px',
                 color: atFreeCap ? '#888' : '#fff',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontWeight: 700,
                 fontSize: 13,
                 cursor: atFreeCap ? 'not-allowed' : 'pointer',
@@ -310,7 +310,7 @@ export function TrackerBoard({
             <Link
               href="/pricing"
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 12,
                 fontWeight: 700,
                 color: '#B07800',
@@ -348,7 +348,7 @@ export function TrackerBoard({
                 background: 'transparent',
                 color: '#E05050',
                 cursor: 'pointer',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 12,
               }}
             >
@@ -375,7 +375,7 @@ export function TrackerBoard({
               borderRadius: 10,
               padding: '9px 14px',
               fontSize: 13,
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "'Manrope', sans-serif",
               background: '#fff',
               outline: 'none',
               flex: '1 1 180px',
@@ -398,7 +398,7 @@ export function TrackerBoard({
                       ? '2px solid #F5A623'
                       : '1.5px solid #EDE9E0',
                   background: statusFilter === s ? '#FFF8EC' : '#fff',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: 11,
                   color: statusFilter === s ? '#B07800' : '#888',
                   cursor: 'pointer',
@@ -450,7 +450,7 @@ export function TrackerBoard({
                 borderRadius: 10,
                 border: '1.5px solid #FBDADA',
                 background: '#FFF5F5',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: 11,
                 color: '#E05050',
                 cursor: 'pointer',
@@ -495,7 +495,7 @@ export function TrackerBoard({
                   />
                   <span
                     style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                       fontSize: 11,
                       color: '#999',
                     }}
@@ -504,7 +504,7 @@ export function TrackerBoard({
                   </span>
                   <span
                     style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                       fontSize: 12,
                       fontWeight: 700,
                       color: c.text,
@@ -541,7 +541,7 @@ export function TrackerBoard({
                       >
                         <span
                           style={{
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: "'IBM Plex Mono', monospace",
                             fontSize: 10,
                             color: '#BBB',
                           }}
@@ -550,7 +550,7 @@ export function TrackerBoard({
                         </span>
                         <span
                           style={{
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: "'IBM Plex Mono', monospace",
                             fontSize: 12,
                             fontWeight: 600,
                             color: '#3B9EE8',
@@ -566,7 +566,7 @@ export function TrackerBoard({
                       >
                         <span
                           style={{
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: "'IBM Plex Mono', monospace",
                             fontSize: 10,
                             color: '#BBB',
                           }}
@@ -575,7 +575,7 @@ export function TrackerBoard({
                         </span>
                         <span
                           style={{
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: "'IBM Plex Mono', monospace",
                             fontSize: 12,
                             fontWeight: 600,
                             color: '#E8851A',
@@ -596,7 +596,7 @@ export function TrackerBoard({
                     >
                       <span
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: "'IBM Plex Mono', monospace",
                           fontSize: 11,
                           color: '#999',
                         }}
@@ -605,7 +605,7 @@ export function TrackerBoard({
                       </span>
                       <span
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: "'IBM Plex Mono', monospace",
                           fontSize: 14,
                           color: '#1A1208',
                           fontWeight: 800,
@@ -627,7 +627,7 @@ export function TrackerBoard({
               textAlign: 'center',
               padding: '60px 0',
               color: '#CCC',
-              fontFamily: "'Fraunces', serif",
+              fontFamily: "'Outfit', sans-serif",
               fontSize: 20,
             }}
           >
@@ -638,7 +638,7 @@ export function TrackerBoard({
             <span
               style={{
                 fontSize: 14,
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "'Manrope', sans-serif",
                 color: '#BBB',
                 marginTop: 8,
                 display: 'block',

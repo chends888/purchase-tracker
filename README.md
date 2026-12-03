@@ -1,6 +1,6 @@
-# Purchase tracker
+# Itemize
 
-Multi-user purchase tracker (Want / Ordered / Delivered) built with **Next.js App Router**, **TypeScript**, and **Supabase** (Auth + Postgres).
+Personal purchase control (**Itemize**) for what you bought and what you want — Want / Ordered / Delivered — built with **Next.js App Router**, **TypeScript**, and **Supabase** (Auth + Postgres). GitHub repo remains `purchase-tracker`.
 
 - Phase 0: accounts, cloud-synced items, RLS
 - Phase 1: free plan capped at **10** items (server + UI)
@@ -110,7 +110,7 @@ Use **Test mode** in the Stripe Dashboard (toggle in the top-right).
 ### Create a one-time $5 Price
 
 1. Open [Stripe Dashboard → Products](https://dashboard.stripe.com/test/products) (Test mode).
-2. **Add product** → name e.g. `Purchase Tracker Pro`.
+2. **Add product** → name e.g. `Itemize Pro`.
 3. Pricing: **One time**, amount **$5.00** USD (not recurring).
 4. Save. Copy the **Price ID** (`price_...`) → `STRIPE_PRICE_ID`.
 5. **Developers → API keys**: copy **Secret key** (`sk_test_...`) → `STRIPE_SECRET_KEY`.

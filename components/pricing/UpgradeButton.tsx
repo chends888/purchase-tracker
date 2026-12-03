@@ -32,7 +32,7 @@ export function UpgradeButton({ disabled }: { disabled?: boolean }) {
           border: 'none',
           background: disabled || pending ? '#E8E0D0' : '#1A1208',
           color: disabled || pending ? '#999' : '#FFF8EC',
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 13,
           fontWeight: 700,
           cursor: disabled || pending ? 'not-allowed' : 'pointer',
